@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5 todo-page">
+
+    <h2 class="text-center mb-4">My To-Do List</h2>
+<!-- Circular Progress Dashboard -->
+
+<div class="progress-dashboard">
+
+    <div class="progress-ring"
+         style="--progress: {{ progress }}%;">
+
+        <div class="progress-inner">
+            <h2>{{ progress }}%</h2>
+            <span>COMPLETED</span>
+        </div>
+
+    </div>
+
+    <div class="progress-details">
+
+        <h3>My Productivity</h3>
+
+        <p>Total Tasks: <strong>{{ total_tasks }}</strong></p>
+
+        <p>Completed: <strong>{{ completed_tasks }}</strong></p>
+
+        <p>Pending: <strong>{{ pending_tasks }}</strong></p>
+
+    </div>
+
+</div>
+
+</div>
+    <!-- Add Task Form -->
+    <form action="{{ url_for('todo.add_task') }}"
+          method="POST"
+          class="d-flex mb-4">
+
+        <input type="text"
+               name="task"
+               class="form-control me-2"
+               placeholder="Enter a new task..."
+               required>
+
+        <button type="submit" class="btn btn-primary">
+            Add Task
+        </button>
+
+    </form>
+
+    <!-- Display Tasks -->
+    <ul class="list-group">
+
+        {% for task in tasks %}
+
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+
+            <span class="{% if task.done %}text-decoration-line-through text-muted{% endif %}">
+                {{ task.name }}
+            </span>
+
+            <div class="d-flex gap-2">
+
+                <!-- Complete Button -->
+                <form action="{{ url_for('todo.complete_task', task_id=task.id) }}"
+                      method="POST">
+
+                    <button type="submit" class="btn btn-success btn-sm">
+                        {% if task.done %}
+                            Undo
+                        {% else %}
+                            Complete
+                        {% endif %}
+                    </button>
+
+                </form>
+
+                <!-- Delete Button -->
+                <form action="{{ url_for('todo.delete_task', task_id=task.id) }}"
+                      method="POST">
+
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </li>
+
+        {% else %}
+
+        <li class="list-group-item text-center text-muted">
+            No tasks yet. Add your first task!
+        </li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+{% endblock %}
