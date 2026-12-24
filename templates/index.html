@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | QuickNote &amp; Task Hub{% endblock %}
+
+{% block content %}
+<section class="hero-card text-center p-4 p-md-5 mb-5 rounded-4 shadow-sm bg-white border">
+    <span class="badge rounded-pill text-bg-primary-subtle text-primary mb-3 px-3 py-2">
+        Starter Project &middot; main Branch
+    </span>
+    <h1 class="display-6 fw-bold mb-3">Welcome to QuickNote &amp; Task Hub</h1>
+    <p class="lead text-muted mx-auto mb-0 hero-subtitle">
+        A lightweight two-module Flask workspace built for practicing feature branching,
+        pushing changes, and resolving merge conflicts cleanly.
+    </p>
+</section>
+
+<section class="row g-4 justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card h-100 border-0 shadow-sm module-card">
+            <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge text-bg-success-subtle text-success">Intern 1</span>
+                    <code class="branch-tag">feature-todo</code>
+                </div>
+                <h2 class="h4 fw-semibold mb-2">To-Do List</h2>
+                <p class="text-muted flex-grow-1 mb-4">
+                    Add tasks, mark completed items as done, and delete tasks from an
+                    in-memory list inside <code>routes/todo.py</code>.
+                </p>
+                <a href="/todo" class="btn btn-outline-success w-100 mt-auto">
+                    Open To-Do List
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-5">
+        <div class="card h-100 border-0 shadow-sm module-card">
+            <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge text-bg-info-subtle text-info-emphasis">Intern 2</span>
+                    <code class="branch-tag">feature-notes</code>
+                </div>
+                <h2 class="h4 fw-semibold mb-2">Quick Notes</h2>
+                <p class="text-muted flex-grow-1 mb-4">
+                    Create notes with a title and body, view saved notes, and delete notes
+                    inside <code>routes/notes.py</code>.
+                </p>
+                <a href="/notes" class="btn btn-outline-primary w-100 mt-auto">
+                    Open Quick Notes
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
