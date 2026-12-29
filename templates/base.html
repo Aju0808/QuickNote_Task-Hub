@@ -4,20 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}QuickNote &amp; Task Hub{% endblock %}</title>
+
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
         crossorigin="anonymous"
     >
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body class="d-flex flex-column min-vh-100">
+
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
+
             <a class="navbar-brand fw-semibold" href="{{ url_for('home') }}">
                 QuickNote &amp; Task Hub
             </a>
+
             <button
                 class="navbar-toggler"
                 type="button"
@@ -29,18 +35,28 @@
             >
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('home') }}">Home</a>
+                        <a class="nav-link" href="{{ url_for('home') }}">
+                            Home
+                        </a>
                     </li>
+
+                    {# Interns: add your module navbar link right below this line #}
+
+                    <!-- Intern 2: Quick Notes -->
                     <li class="nav-item">
-    <a class="nav-link" href="{{ url_for('todo.todo_home') }}">
-        To-Do List
-    </a>
-</li>
+                        <a class="nav-link" href="{{ url_for('notes.view_notes') }}">
+                            Quick Notes
+                        </a>
+                    </li>
+
                 </ul>
             </div>
+
         </div>
     </nav>
 
@@ -59,5 +75,6 @@
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"
     ></script>
+
 </body>
 </html>
